@@ -1055,7 +1055,7 @@ main{ position:relative; }        /* .about-rule anchors to the page, not the vi
 }
 .about-col p + p{ margin-top: 1.7em; }
 .about-col-a1{ left: calc(464 * var(--u)); top: calc(266 * var(--u));  width: calc(399 * var(--u)); }
-.about-col-b1{ left: calc(991 * var(--u)); top: calc(266 * var(--u));  width: calc(412 * var(--u)); }
+.about-col-b1{ left: calc(991 * var(--u)); top: calc(266 * var(--u));  width: calc(409 * var(--u)); }   /* right edge 1400u = the nav's Showroom/Trade edge */
 .about-col-a2{ left: calc(321 * var(--u)); top: calc(53 * var(--u));   width: calc(399 * var(--u)); }
 .about-col-b2{ left: calc(961 * var(--u)); top: calc(53 * var(--u));   width: calc(412 * var(--u)); }
 
@@ -1876,7 +1876,7 @@ body.page-custom .carousel{ background: var(--orange); }
 .product-dims p + p{ margin-top: 1.7em; }
 .product-dims{ left: calc(40 * var(--u)); }
 .product-price{ left: calc(528 * var(--u)); }
-.product-config{ left: calc(1006 * var(--u)); }
+.product-config{ left: calc(1001 * var(--u)); }   /* right edge 1400u = the nav's Showroom/Trade edge */
 .product-config ul{ margin: 1.7em 0 0; padding-left: calc(24 * var(--u)); }
 .product-config li + li{ margin-top:.3em; }
 /* Eliza: "bullets look too big relative to figma" -- the default disc
@@ -3452,11 +3452,11 @@ body:not(.page-product) .site-footer{ position:relative; z-index:1; }
   }
   .custom-feature--world{
     top: calc(1856 * var(--u)); height: calc(772 * var(--u));
-    grid-template-columns: calc(328 * var(--u)) calc(442 * var(--u)) calc(185 * var(--u)) calc(442 * var(--u));
+    grid-template-columns: calc(328 * var(--u)) calc(442 * var(--u)) calc(185 * var(--u)) calc(425 * var(--u));   /* last column ends at the nav's right edge */
   }
   .custom-feature--ia{
     top: calc(3323 * var(--u)); height: calc(655 * var(--u));
-    grid-template-columns: calc(328 * var(--u)) calc(442 * var(--u)) calc(206 * var(--u)) calc(439 * var(--u));
+    grid-template-columns: calc(328 * var(--u)) calc(442 * var(--u)) calc(206 * var(--u)) calc(424 * var(--u));   /* last column ends at the nav's right edge */
   }
   .custom-feature-label{ position:static; grid-column:1; grid-row:1; padding-left: calc(22 * var(--u)); }
   .custom-feature-copy{ position:static; grid-column:2; grid-row:1; width:auto; }
@@ -3679,3 +3679,11 @@ body.nlp-open{ overflow:hidden; }
   .catalogue-item[href="/catalogue/westlaketable"] .catalogue-photo{ aspect-ratio: 1.15 !important; }
   .catalogue-item[href="/catalogue/westlaketable"] .catalogue-photo img{ object-position: center 30%; }
 }
+
+
+/* ---------------------------------------------------------------------------------------------
+   Global right edge (desktop): body copy, buttons and captions never run past the right edge of
+   the nav's SHOWROOM / TRADE column, which is 40u in from the viewport edge (1400u on the 1440
+   frame). Full-bleed photos are the only things allowed to pass it. When a column is added or
+   moved, its left + width must be <= 1400u.
+   --------------------------------------------------------------------------------------------- */
