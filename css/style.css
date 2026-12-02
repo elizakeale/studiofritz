@@ -3687,3 +3687,23 @@ body.nlp-open{ overflow:hidden; }
    frame). Full-bleed photos are the only things allowed to pass it. When a column is added or
    moved, its left + width must be <= 1400u.
    --------------------------------------------------------------------------------------------- */
+
+
+/* Custom: the Union Square photo is the same looping clip as the homepage carousel (poster = the
+   still, shown until the clip loads or if autoplay is blocked). */
+.custom-photo video{ width:100%; height:100%; object-fit:cover; display:block; }
+@media (max-width:1152px){
+  .custom-photo video{ width:100%; height:auto; object-fit:contain; }
+}
+
+/* Desktop: each pair of full-width photos (int-6 + Union Square, and the two Westlake photos)
+   always spans the whole page edge to edge. The layout is drawn in --u, which stops growing at
+   2px (a 2880px-wide window), so on a larger screen or zoomed-out browser the pair ended short and
+   left a white strip on the right. Widths are now shares of the page itself (743 + 697 = 1440,
+   475 + 965 = 1440); heights stay in --u and the photos crop to fit. */
+@media (min-width:1153px){
+  .custom-photo-int6{      left:0;                              width: calc(100% * 743 / 1440 + 1px); }
+  .custom-photo-img0274{   left: calc(100% * 743 / 1440);       width: calc(100% * 697 / 1440); height: calc(928 * var(--u)); aspect-ratio:auto; }
+  .custom-photo-westlake3{ left:0;                              width: calc(100% * 475 / 1440 + 1px); }
+  .custom-photo-westlake2{ left: calc(100% * 475 / 1440);       width: calc(100% * 965 / 1440); height: calc(695 * var(--u)); aspect-ratio:auto; }
+}
